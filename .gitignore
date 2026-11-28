@@ -6,3 +6,4 @@ run/
 *.iml
 out/
 __pycache__/
+build-log.txt

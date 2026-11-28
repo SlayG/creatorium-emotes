@@ -20,7 +20,7 @@ abstract class FontManagerMixin {
     @Shadow @Final private TextureManager textureManager;
 
     @Inject(method = "apply", at = @At("TAIL"))
-    private void curatorium_emotes$addEmoteFont(CallbackInfo ci) {
+    private void creatorium_emotes$addEmoteFont(CallbackInfo ci) {
         fontSets.put(EmoteFontSet.ID, new EmoteFontSet(textureManager));
     }
 }

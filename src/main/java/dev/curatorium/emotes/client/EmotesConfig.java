@@ -2,7 +2,7 @@ package dev.curatorium.emotes.client;
 
 import net.neoforged.neoforge.common.ModConfigSpec;
 
-/** {@code config/curatorium_emotes-client.toml}. */
+/** {@code config/creatorium_emotes-client.toml}. */
 public final class EmotesConfig {
     public static final ModConfigSpec SPEC;
     public static final ModConfigSpec.BooleanValue ENABLED;

@@ -1,4 +1,4 @@
-# Curatorium Emotes
+# Creatorium Emotes
 
 A NeoForge 21.1.265 (Minecraft 1.21.1) mod that puts the Curatorium Discord server's custom emojis
 in Minecraft chat, animated ones included.
@@ -25,12 +25,12 @@ does a player with the mod on a server without it. Nothing is drawn until the se
 
 ## How it works
 
-- **Network:** one optional play channel, `curatorium_emotes:list`, carrying the whole list
+- **Network:** one optional play channel, `creatorium_emotes:list`, carrying the whole list
   (name, Discord id, animated). There are no deltas: a few hundred emotes are a few KB.
 - **Images:** from `https://cdn.discordapp.com/emojis/<id>.gif|.png?size=64`, four at a time, capped at
-  1 MB each, cached in `<game dir>/curatorium_emotes/cache/<id>.*` (an id's image never changes).
+  1 MB each, cached in `<game dir>/creatorium_emotes/cache/<id>.*` (an id's image never changes).
   Decoded off the main thread; GIF frames are composited (offsets, disposal) and scaled to 32 px.
-- **Drawing:** a font of its own, `curatorium_emotes:emoji`, added to the game's fonts after every
+- **Drawing:** a font of its own, `creatorium_emotes:emoji`, added to the game's fonts after every
   resource reload (`FontManagerMixin`). Each emote has a Private Use Area character in that font,
   drawn from the emote's own texture. Animation swaps the frame inside that texture, and only for
   emotes drawn in the last 3 seconds. The text shadow is skipped for emotes.
@@ -41,7 +41,7 @@ does a player with the mod on a server without it. Nothing is drawn until the se
 
 ## Settings
 
-`config/curatorium_emotes-client.toml`:
+`config/creatorium_emotes-client.toml`:
 
 | Setting | Default | |
 |---|---|---|
@@ -57,7 +57,7 @@ in `gradle.properties`.
 ./gradlew build
 ```
 
-The jar is `build/libs/curatorium_emotes-<version>.jar`. `./gradlew test` runs the unit tests.
+The jar is `build/libs/creatorium_emotes-<version>.jar`. `./gradlew test` runs the unit tests.
 
 ### Dev runs
 

@@ -35,7 +35,7 @@ public final class EmoteImages {
     private static final long IDLE_MS = 3000;
 
     private static final ExecutorService WORKERS = Executors.newFixedThreadPool(4, r -> {
-        Thread t = new Thread(r, "Curatorium Emotes download");
+        Thread t = new Thread(r, "Creatorium Emotes download");
         t.setDaemon(true);
         return t;
     });
@@ -72,7 +72,7 @@ public final class EmoteImages {
                         textures.put(e.id(), tex);
                     });
                 } catch (IOException | RuntimeException ex) {
-                    CuratoriumEmotes.LOG.warn("Curatorium Emotes: could not load :{}: ({})", e.name(), ex.toString());
+                    CuratoriumEmotes.LOG.warn("Creatorium Emotes: could not load :{}: ({})", e.name(), ex.toString());
                     requested.remove(e.id());
                 } catch (InterruptedException ex) {
                     Thread.currentThread().interrupt();

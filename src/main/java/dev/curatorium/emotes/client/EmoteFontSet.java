@@ -19,7 +19,7 @@ import net.minecraft.resources.ResourceLocation;
 import org.joml.Matrix4f;
 
 /**
- * The emote font ({@code curatorium_emotes:emoji}). Each emote's private-use character is one
+ * The emote font ({@code creatorium_emotes:emoji}). Each emote's private-use character is one
  * glyph drawn from that emote's own texture, so animating it is just changing the texture.
  * Added to the game's fonts by {@code FontManagerMixin} after every resource reload.
  */

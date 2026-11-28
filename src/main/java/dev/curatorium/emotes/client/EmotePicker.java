@@ -107,7 +107,7 @@ final class EmotePicker {
     // ------------------------------------------------------------------ content
 
     private EditBox input() {
-        return ((ChatScreenAccessor) screen).curatorium_emotes$input();
+        return ((ChatScreenAccessor) screen).creatorium_emotes$input();
     }
 
     /** The ":word" being typed at the end, without its ':' and lower-cased; null if there is none. */

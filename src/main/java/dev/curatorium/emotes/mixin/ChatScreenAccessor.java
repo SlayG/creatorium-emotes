@@ -9,5 +9,5 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 @Mixin(ChatScreen.class)
 public interface ChatScreenAccessor {
     @Accessor("input")
-    EditBox curatorium_emotes$input();
+    EditBox creatorium_emotes$input();
 }

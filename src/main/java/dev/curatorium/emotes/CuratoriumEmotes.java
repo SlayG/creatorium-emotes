@@ -14,7 +14,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * Curatorium Emotes: the Curatorium Discord server's custom emojis in Minecraft chat.
+ * Creatorium Emotes: the Curatorium Discord server's custom emojis in Minecraft chat.
  *
  * <p>Server side (with Curatorium Essentials): sends the emoji list that Essentials' bot keeps
  * to every player who has this mod. Client side: downloads the images from Discord, and turns
@@ -25,8 +25,8 @@ import org.slf4j.LoggerFactory;
  */
 @Mod(CuratoriumEmotes.MOD_ID)
 public final class CuratoriumEmotes {
-    public static final String MOD_ID = "curatorium_emotes";
-    public static final Logger LOG = LoggerFactory.getLogger("Curatorium Emotes");
+    public static final String MOD_ID = "creatorium_emotes";
+    public static final Logger LOG = LoggerFactory.getLogger("Creatorium Emotes");
 
     public CuratoriumEmotes(IEventBus modBus, ModContainer container, Dist dist) {
         modBus.addListener(RegisterPayloadHandlersEvent.class, e -> e.registrar("1").optional()

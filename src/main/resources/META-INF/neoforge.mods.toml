@@ -3,12 +3,12 @@ loaderVersion="[4,)"
 license="All Rights Reserved"
 
 [[mixins]]
-config="curatorium_emotes.mixins.json"
+config="creatorium_emotes.mixins.json"
 
 [[mods]]
 modId="${mod_id}"
 version="${mod_version}"
-displayName="Curatorium Emotes"
+displayName="Creatorium Emotes"
 authors="Creatorium"
 description='''
 The Curatorium Discord server's custom emojis in Minecraft chat, animated ones included.

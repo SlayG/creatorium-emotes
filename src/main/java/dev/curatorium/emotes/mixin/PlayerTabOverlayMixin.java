@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(PlayerTabOverlay.class)
 abstract class PlayerTabOverlayMixin {
     @Inject(method = "getNameForDisplay", at = @At("RETURN"), cancellable = true)
-    private void curatorium_emotes$emotesInName(PlayerInfo info, CallbackInfoReturnable<Component> cir) {
+    private void creatorium_emotes$emotesInName(PlayerInfo info, CallbackInfoReturnable<Component> cir) {
         if (EmotesConfig.TAB_LIST.get()) cir.setReturnValue(EmoteText.apply(cir.getReturnValue()));
     }
 }

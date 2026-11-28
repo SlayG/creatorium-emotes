@@ -28,7 +28,7 @@ public final class EmoteSync {
         bus.addListener(PlayerEvent.PlayerLoggedInEvent.class, e -> {
             if (e.getEntity() instanceof ServerPlayer p) send(p);
         });
-        CuratoriumEmotes.LOG.info("Curatorium Emotes: sending Curatorium Essentials' Discord emojis to players with the mod");
+        CuratoriumEmotes.LOG.info("Creatorium Emotes: sending Curatorium Essentials' Discord emojis to players with the mod");
     }
 
     private static void send(ServerPlayer p) {
