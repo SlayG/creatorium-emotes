@@ -1,0 +1,40 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="All Rights Reserved"
+
+[[mixins]]
+config="curatorium_emotes.mixins.json"
+
+[[mods]]
+modId="${mod_id}"
+version="${mod_version}"
+displayName="Curatorium Emotes"
+authors="Creatorium"
+description='''
+The Curatorium Discord server's custom emojis in Minecraft chat, animated ones included.
+Goes in the modpack and on the server (next to Curatorium Essentials, whose bot provides the list).
+Either side can be missing: players then just see :name: as text.
+'''
+# Optional on both sides: never blocks joining or shows a version mismatch.
+displayTest="IGNORE_ALL_VERSION"
+
+[[dependencies.${mod_id}]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.265,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.${mod_id}]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1,1.21.2)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.${mod_id}]]
+modId="curatorium_essentials"
+type="optional"
+versionRange="[1.1.0,)"
+ordering="AFTER"
+side="SERVER"
