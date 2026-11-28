@@ -45,6 +45,7 @@ public final class EmoteRegistry {
         emotes = List.copyOf(list);
         exact = Map.copyOf(ex);
         folded = Map.copyOf(fo);
+        EmoteText.invalidate();
         CuratoriumEmotes.LOG.info("Curatorium Emotes: the server offers {} emote(s)", list.size());
         setCompletions(list.stream().map(Emote::token).toList());
         EmoteImages.request(list);
@@ -56,6 +57,7 @@ public final class EmoteRegistry {
         emotes = List.of();
         exact = Map.of();
         folded = Map.of();
+        EmoteText.invalidate();
         EmoteImages.clear();
     }
 

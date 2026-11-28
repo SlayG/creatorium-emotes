@@ -7,6 +7,7 @@ import net.neoforged.fml.config.ModConfig;
 import net.neoforged.neoforge.client.event.ClientChatReceivedEvent;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.RenderFrameEvent;
+import net.neoforged.neoforge.client.event.RenderNameTagEvent;
 import net.neoforged.neoforge.client.event.ScreenEvent;
 import net.neoforged.neoforge.common.NeoForge;
 
@@ -20,6 +21,7 @@ public final class EmotesClient {
             if (!EmotesConfig.ENABLED.get() || EmoteRegistry.all().isEmpty()) return;
             e.setMessage(ChatEmotes.apply(e.getMessage(), EmoteRegistry::find, EmoteRegistry::codepoint));
         });
+        bus.addListener(EventPriority.LOW, RenderNameTagEvent.class, Nametags::onRender);
         bus.addListener(ClientPlayerNetworkEvent.LoggingOut.class, e -> EmoteRegistry.clear());
         bus.addListener(RenderFrameEvent.Pre.class, e -> EmoteImages.tick());
         bus.addListener(ScreenEvent.Init.Post.class, EmotePicker::onInit);
