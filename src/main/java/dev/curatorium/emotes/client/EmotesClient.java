@@ -18,11 +18,13 @@ public final class EmotesClient {
         IEventBus bus = NeoForge.EVENT_BUS;
         // LOW: after chat filters and other mods have had their say.
         bus.addListener(EventPriority.LOW, ClientChatReceivedEvent.class, e -> {
-            if (!EmotesConfig.ENABLED.get() || EmoteRegistry.all().isEmpty()) return;
-            e.setMessage(ChatEmotes.apply(e.getMessage(), EmoteRegistry::find, EmoteRegistry::codepoint));
+            if (!AllEmotes.active()) return;
+            e.setMessage(AllEmotes.apply(e.getMessage()));
         });
         bus.addListener(EventPriority.LOW, RenderNameTagEvent.class, Nametags::onRender);
         bus.addListener(ClientPlayerNetworkEvent.LoggingOut.class, e -> EmoteRegistry.clear());
+        // Default emojis work on any server, so offer their shortcodes from the start.
+        bus.addListener(ClientPlayerNetworkEvent.LoggingIn.class, e -> EmoteRegistry.refreshCompletions());
         bus.addListener(RenderFrameEvent.Pre.class, e -> EmoteImages.tick());
         bus.addListener(ScreenEvent.Init.Post.class, EmotePicker::onInit);
         bus.addListener(ScreenEvent.Render.Post.class, EmotePicker::onRender);

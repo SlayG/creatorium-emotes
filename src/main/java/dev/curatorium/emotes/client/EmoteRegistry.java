@@ -47,7 +47,7 @@ public final class EmoteRegistry {
         folded = Map.copyOf(fo);
         EmoteText.invalidate();
         CuratoriumEmotes.LOG.info("Creatorium Emotes: the server offers {} emote(s)", list.size());
-        setCompletions(list.stream().map(Emote::token).toList());
+        refreshCompletions();
         EmoteImages.request(list);
     }
 
@@ -62,6 +62,13 @@ public final class EmoteRegistry {
     }
 
     private static List<String> completions = List.of();
+
+    /** Tab completions: the server's emotes, plus Discord's default shortcodes unless turned off. */
+    static synchronized void refreshCompletions() {
+        List<String> tokens = new java.util.ArrayList<>(emotes.stream().map(Emote::token).toList());
+        if (EmotesConfig.DEFAULT_EMOJIS.get()) tokens.addAll(DefaultEmojis.tokens());
+        setCompletions(List.copyOf(tokens));
+    }
 
     /** ":name:" as chat Tab completions (typing ":cat" then Tab), alongside player names. */
     private static void setCompletions(List<String> tokens) {
@@ -92,6 +99,7 @@ public final class EmoteRegistry {
 
     /** The emote drawn by this character, also after it left the list (so old chat keeps its look). */
     public static Emote byCodepoint(int cp) {
+        if (cp >= DefaultEmojis.FIRST_CODEPOINT) return DefaultEmojis.byCodepoint(cp);
         return byCodepoint.get(cp);
     }
 

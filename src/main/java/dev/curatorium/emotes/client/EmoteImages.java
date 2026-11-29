@@ -48,6 +48,9 @@ public final class EmoteImages {
     private static final Map<Long, EmoteTexture> textures = new HashMap<>();
     private static final Map<Long, Long> lastDrawn = new ConcurrentHashMap<>();
     private static final Set<Long> requested = ConcurrentHashMap.newKeySet();
+    /** After a failed download, don't retry for a minute (default emojis are re-requested every frame). */
+    private static final Map<Long, Long> retryAfter = new ConcurrentHashMap<>();
+    private static final long RETRY_MS = 60_000;
     /** Bumped by clear(), so downloads from an earlier server don't land after leaving it. */
     private static volatile int generation;
 
@@ -59,7 +62,10 @@ public final class EmoteImages {
     static void request(List<Emote> list) {
         if (!EmotesConfig.ENABLED.get()) return;
         int gen = generation;
+        long now = System.currentTimeMillis();
         for (Emote e : list) {
+            Long wait = retryAfter.get(e.id());
+            if (wait != null && wait > now) continue;
             if (!requested.add(e.id())) continue;
             WORKERS.execute(() -> {
                 try {
@@ -73,6 +79,7 @@ public final class EmoteImages {
                     });
                 } catch (IOException | RuntimeException ex) {
                     CuratoriumEmotes.LOG.warn("Creatorium Emotes: could not load :{}: ({})", e.name(), ex.toString());
+                    retryAfter.put(e.id(), System.currentTimeMillis() + RETRY_MS);
                     requested.remove(e.id());
                 } catch (InterruptedException ex) {
                     Thread.currentThread().interrupt();
@@ -84,11 +91,12 @@ public final class EmoteImages {
 
     private static byte[] bytes(Emote e) throws IOException, InterruptedException {
         Path dir = FMLPaths.GAMEDIR.get().resolve(CuratoriumEmotes.MOD_ID).resolve("cache");
-        Path file = dir.resolve(Long.toUnsignedString(e.id()) + (e.animated() ? ".gif" : ".png"));
+        Path file = dir.resolve(e.isDefault() ? "twemoji-" + e.twemoji() + ".png"
+                : Long.toUnsignedString(e.id()) + (e.animated() ? ".gif" : ".png"));
         if (Files.isRegularFile(file) && Files.size(file) > 0) return Files.readAllBytes(file);
         HttpRequest req = HttpRequest.newBuilder(URI.create(e.imageUrl()))
                 .timeout(Duration.ofSeconds(10))
-                .header("User-Agent", "CuratoriumEmotes/1.0 (Minecraft mod)")
+                .header("User-Agent", "CreatoriumEmotes/1.3 (Minecraft mod)")
                 .GET().build();
         HttpResponse<InputStream> res = HTTP.send(req, HttpResponse.BodyHandlers.ofInputStream());
         byte[] data;
@@ -133,6 +141,7 @@ public final class EmoteImages {
         for (Long id : new HashSet<>(textures.keySet())) tm.release(location(id));
         textures.clear();
         requested.clear();
+        retryAfter.clear();
         lastDrawn.clear();
     }
 

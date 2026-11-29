@@ -70,7 +70,11 @@ public final class EmoteFontSet extends FontSet {
         Emote e = EmoteRegistry.byCodepoint(codepoint);
         if (e == null) return super.getGlyph(codepoint);
         // Space for it is kept from the start, so text doesn't shift when the image arrives.
-        if (!EmoteImages.ready(e.id())) return EmptyGlyph.INSTANCE;
+        if (!EmoteImages.ready(e.id())) {
+            // Default emojis are fetched the first time they're on screen, not all 3,800 up front.
+            if (e.isDefault()) EmoteImages.request(List.of(e));
+            return EmptyGlyph.INSTANCE;
+        }
         EmoteImages.drawn(e.id());
         return baked.computeIfAbsent(e.id(), id -> new Glyph(GlyphRenderTypes.createForColorTexture(EmoteImages.location(id))));
     }

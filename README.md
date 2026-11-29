@@ -67,3 +67,12 @@ The jar is `build/libs/creatorium_emotes-<version>.jar`. `./gradlew test` runs t
 - `./gradlew runClient -Pjoin=127.0.0.1:25570` joins that server straight away.
 - The Essentials dev server uses the real bot, and its relay posts to the real Discord channels.
   Set `messageTypes` to `=none` in its `discord.toml` while testing.
+
+## Default emojis
+
+Discord's default emojis work too: type `:smile:`, `:thumbsup_tone3:`, `:flag_us:`..., or paste emoji characters
+(messages relayed from Discord already contain them). They are drawn with [Twemoji](https://github.com/jdecked/twemoji)
+(graphics CC-BY 4.0, Twitter, Inc. and contributors), downloaded from jsDelivr the first time each one appears and
+cached in `creatorium_emotes/cache`. Shortcodes come from [discord-emoji](https://www.npmjs.com/package/discord-emoji) (MIT).
+Turn them off with `defaultEmojis = false` in `config/creatorium_emotes-client.toml`. Rebuild the table with
+`tools/build_default_emoji_table.py`.

@@ -1,0 +1,6 @@
+Creatorium Emotes shows Discord's default emojis using:
+
+- Twemoji graphics, Copyright Twitter, Inc. and other contributors, licensed under CC-BY 4.0
+  (https://creativecommons.org/licenses/by/4.0/). Images are downloaded from the jdecked/twemoji
+  project (https://github.com/jdecked/twemoji) when first shown; they are not bundled.
+- Emoji shortcode tables from discord-emoji (https://www.npmjs.com/package/discord-emoji), MIT License.

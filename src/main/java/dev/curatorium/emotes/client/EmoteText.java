@@ -18,8 +18,8 @@ public final class EmoteText {
     };
 
     public static Component apply(Component text) {
-        if (text == null || !EmotesConfig.ENABLED.get() || EmoteRegistry.all().isEmpty()) return text;
-        return cache.computeIfAbsent(text, t -> ChatEmotes.apply(t, EmoteRegistry::find, EmoteRegistry::codepoint));
+        if (text == null || !AllEmotes.active()) return text;
+        return cache.computeIfAbsent(text, AllEmotes::apply);
     }
 
     static void invalidate() {

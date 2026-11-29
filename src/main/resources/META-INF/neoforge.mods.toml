@@ -14,6 +14,8 @@ description='''
 The Curatorium Discord server's custom emojis in Minecraft chat, animated ones included.
 Goes in the modpack and on the server (next to Curatorium Essentials, whose bot provides the list).
 Either side can be missing: players then just see :name: as text.
+Also shows Discord's default emojis (:smile:, and emoji characters like 😄) with Twemoji graphics
+(c) Twitter, Inc. and contributors, CC-BY 4.0. Shortcodes from discord-emoji (MIT).
 '''
 # Optional on both sides: never blocks joining or shows a version mismatch.
 displayTest="IGNORE_ALL_VERSION"
